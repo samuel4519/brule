@@ -1,0 +1,429 @@
+/* ===== CONFIGURAÇÃO GERAL ===== */
+body {
+    background-color: #0d0d0d;
+    font-family: 'Roboto Slab', serif;
+    color: #f1f1f1;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===== TÍTULOS ===== */
+h1 {
+    font-size: 40px;
+    color: rgb(77, 2, 2);
+    text-align: center;
+    margin: 20px 0;
+}
+
+h2, h3 {
+    text-align: center;
+}
+
+h2 {
+    color: #f39c12;
+}
+
+h3 {
+    font-size: 22px;
+    color: #700547;
+    margin: 20px 0;
+}
+
+h5 {
+    color: #d9a86c;
+}
+
+/* ===== NAVEGAÇÃO ===== */
+nav, .cardapio-nav {
+    margin: 20px 0;
+    text-align: center;
+    background-color: #f39c12;
+    padding: 10px;
+    border-radius: 5px;
+    box-shadow: 0px 4px 8px rgba(97, 59, 59, 0.4);
+}
+
+nav a, .cardapio-nav a {
+    color: #fff;
+    text-decoration: none;
+    margin: 0 10px;
+}
+
+nav a:hover,
+.cardapio-nav a:hover {
+    color: #3498db;
+}
+
+/* ===== CONTEÚDO E IMAGENS ===== */
+.image-container,
+.galeria-bebidas {
+    max-width: 1200px;
+    margin: 0 auto;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease-in-out;
+}
+
+.image-container.show,
+.galeria-bebidas.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.image-container {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 0 10px;
+}
+
+.image-item {
+    width: 30%;
+    text-align: center;
+    padding: 10px;
+    border-radius: 10px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.image-item:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.6);
+}
+
+.image-item img,
+.galeria-bebidas img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(97,59,59,0.4);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    cursor: pointer;
+}
+
+.image-item img:hover,
+.galeria-bebidas img:hover {
+    transform: scale(1.1);
+    opacity: 0.9;
+}
+
+.image-item p {
+    margin-top: 8px;
+    font-size: 16px;
+    color: #ddd;
+}
+
+/* ===== BEBIDAS GRID ===== */
+.galeria-bebidas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 0 10px;
+}
+
+/* ===== LOGO ===== */
+.logo {
+    display: block;
+    margin: 0 auto;
+}
+
+/* ===== BANNER ===== */
+.banner {
+    width: 100%;
+    height: 70vh;
+    overflow: hidden;
+    position: relative;
+}
+
+.banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 1s ease-in-out;
+}
+
+@media (max-width: 480px) {
+    .banner {
+        height: 40vh;
+    }
+}
+
+/* ===== FORMULÁRIO GERAL ===== */
+.form-group {
+    margin-bottom: 15px;
+    max-width: 500px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: #BDC3C7;
+    font-weight: bold;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #333;
+    background-color: #222;
+    color: #fff;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+/* ===== BOTÃO ===== */
+button {
+    padding: 12px;
+    font-size: 16px;
+    margin-top: 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+    border: none;
+}
+
+/* ===== RODAPÉ ===== */
+.cardapio-footer {
+    background-color: #111;
+    color: #fff;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-logo img {
+    display: block;
+    margin: 0 auto;
+}
+
+.footer-contato a,
+.footer-links a,
+.footer-voltar a {
+    color: #d9a86c;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-contato a:hover,
+.footer-links a:hover,
+.footer-voltar a:hover {
+    color: #f39c12;
+}
+
+/* ===== VIDEO FULL WIDTH ===== */
+.video-full {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+}
+
+/* ===== WHATSAPP ===== */
+.whatsapp-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #25D366;
+    color: white;
+    padding: 15px;
+    border-radius: 50%;
+    font-size: 24px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    z-index: 100;
+}
+
+/* ===== LIGHTBOX ===== */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.lightbox img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 10px;
+}
+
+.lightbox .close,
+.lightbox .prev,
+.lightbox .next {
+    position: absolute;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.lightbox .close { top: 20px; right: 40px; }
+.lightbox .prev { left: 20px; top: 50%; transform: translateY(-50%); }
+.lightbox .next { right: 20px; top: 50%; transform: translateY(-50%); }
+
+.lightbox span:hover {
+    color: #f39c12;
+}
+
+/* ===== RESERVA ===== */
+.reserva-section {
+    background-color: #111;
+    padding: 30px;
+    border-radius: 12px;
+    max-width: 600px;
+    margin: 40px auto;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+}
+
+.form-reserva {
+    max-width: 500px;
+    margin: 20px auto;
+}
+
+.form-reserva label {
+    color: #f39c12;
+}
+
+.form-reserva input,
+.form-reserva textarea {
+    background-color: #222;
+    border: 1px solid #444;
+}
+
+.form-reserva input:focus {
+    outline: 2px solid #f39c12;
+}
+
+.botao-confirmar, .botao-limpar {
+    width: 48%;
+    padding: 12px;
+    border-radius: 6px;
+}
+
+.botao-confirmar {
+    background-color: #f39c12;
+    color: #000;
+}
+
+.botao-confirmar:hover {
+    background-color: #e67e22;
+}
+
+.botao-limpar {
+    background-color: #555;
+    color: #fff;
+}
+
+.botao-limpar:hover {
+    background-color: #777;
+}
+
+.mensagem-reserva {
+    background-color: #1a1a1a;
+    border: 1px solid #f39c12;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.mensagem-reserva h2 {
+    color: #f39c12;
+}
+
+.mensagem-reserva p.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    padding: 10px;
+    border-radius: 6px;
+}
+
+.botao-nova-reserva {
+    display: inline-block;
+    padding: 12px 25px;
+    background-color: #f39c12;
+    color: #000;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.botao-nova-reserva:hover {
+    background-color: #e67e22;
+}
+
+/* ===== CONTATO ===== */
+.contato-card {
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 20px;
+    background-color: #111;
+    border-radius: 12px;
+    text-align: center;
+}
+
+/* ===== RESPONSIVIDADE ===== */
+@media (max-width: 768px) {
+    .image-item { width: 90%; }
+    .galeria-bebidas { grid-template-columns: 1fr; }
+    nav a { display: block; margin-bottom: 10px; }
+
+    .reserva-section {
+        width: 90%;
+        padding: 20px;
+    }
+
+    .botao-confirmar,
+    .botao-limpar {
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .cardapio-footer {
+        padding: 25px 10px;
+    }
+}
+
+/* CONTAINER DA TABELA - CENTRALIZADO */
+.reserva-container {
+    max-width: 900px;           /* largura máxima */
+    margin: 20px auto 50px auto; /* centraliza horizontalmente */
+    display: none;               /* inicialmente escondido */
+    padding: 20px;
+    background-color: #222;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    text-align: center;          /* centraliza conteúdo */
+}
+
+.reserva-container table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0 auto;             /* centraliza tabela */
+    color: white;
+}
+
+.reserva-container th, .reserva-container td {
+    border: 1px solid #333;
+    padding: 10px;
+}
+
+.reserva-container th { background:#333; }
+.reserva-container a.editar { color: yellow; text-decoration: none; }
+.reserva-container a.excluir { color: red; text-decoration: none; }
+
+

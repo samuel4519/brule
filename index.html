@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <title>Cardápio - Brûlé</title>
+</head>
+
+<body>
+
+<section class="banner" style="margin-bottom: 20px;">
+    <img id="slide" src="img/banner1.jpeg" alt="banner lanche" style="width:100%; height:auto; display:block;">
+</section>
+
+<!-- vídeo -->
+<section class="video-section" style="position: relative; text-align: center; margin-bottom: 40px;">
+    <video class="video-full" controls poster="video/video-thumb.jpg" 
+           style="width:100%; height:450px; object-fit:cover; display:block;">
+        <source src="video/Coffee Shop Promotional Video.mp4" type="video/mp4">
+        Seu navegador não suporta vídeos HTML5.
+    </video>
+    <div class="video-text" 
+         style="position: absolute; top: 20px; left: 50%; transform: translateX(-50%);
+                color: white; font-size: 24px; font-weight: bold; text-shadow: 2px 2px 5px black;">
+       Um convite para saborear o melhor do café!
+    </div>
+</section>
+
+<header class="cardapio-header">
+    <h5 id="inicio" style="text-align: center;">Brûlé</h5>
+    <h1 id="CARDÁPIO">CARDÁPIO</h1>
+    <hr><br>
+</header>
+
+<nav class="cardapio-nav">
+    <a href="#cafes">Cafés</a> |
+    <a href="#doces">Doces</a> |
+    <a href="#sobremesas">Sobremesas</a> |
+    <a href="#bebidas">Bebidas</a> |
+    <a href="reserva.php" class="botao-reserva">Faça sua Reserva</a> |
+    <a href="#CARDÁPIO">Início do Cardápio</a>
+</nav>
+
+<script>
+let imagens = [
+    "img/banner1.jpeg",
+    "img/banner2.jpg",
+];
+
+let index = 0;
+let slide = document.getElementById("slide");
+
+function trocarImagem() {
+    index++;
+    if (index >= imagens.length) {
+        index = 0;
+    }
+    slide.style.opacity = 0;
+    setTimeout(() => {
+        slide.src = imagens[index];
+        slide.style.opacity = 1;
+    }, 500);
+}
+
+setInterval(trocarImagem, 3000);
+</script>
+
+<dl>
+    <h3 id="cafes" class="secao-titulo">Cafés:</h3>
+    <div class="image-container">
+        <div class="image-item">
+            <p>Café Espresso: <br> R$: 6,90</p>
+            <img src="img/espresso.jpg" alt="Espresso" class="menu-img">
+        </div>
+        <div class="image-item">
+            <p>Cappuccino Cremoso: <br> R$: 12,90</p>
+            <img src="img/cappuccino.jpg" alt="Cappuccino" class="menu-img">
+        </div>
+        <div class="image-item">
+            <p>Moccha: <br> R$: 14,90</p>
+            <img src="img/moccha.jpg" alt="Latte Macchiato" class="menu-img">
+        </div>
+    </div>
+</dl>
+
+<dl>
+    <h3 id="doces" class="secao-titulo">Doces:</h3>
+    <div class="image-container">
+        <div class="image-item">
+            <p>Brownie Tradicional: <br> R$: 9,90</p>
+            <img src="img/brownie.jpg" alt="Brownie" class="menu-img">
+        </div>
+        <div class="image-item">
+            <p>Cookies de Chocolate: <br> R$: 7,90</p>
+            <img src="img/cookie.jpg" alt="Cookies" class="menu-img">
+        </div>
+        <div class="image-item">
+            <p>Bolo de Cenoura com Cobertura: <br> R$: 11,90</p>
+            <img src="img/bolo.png" alt="Bolo de Cenoura" class="menu-img">
+        </div>
+    </div>
+</dl>
+
+<dl>
+    <h3 id="sobremesas" class="secao-titulo">Sobremesas:</h3>
+    <div class="image-container">
+        <div class="image-item">
+            <p>Pudim de Leite Condensado: <br> R$: 8,90</p>
+            <img src="img/pudim.jpg" alt="Pudim" class="menu-img">
+        </div>
+        <div class="image-item">
+            <p>Torta de Limão: <br> R$: 12,90</p>
+            <img src="img/torta.jpg" alt="Torta de Limão" class="menu-img">
+        </div>
+        <div class="image-item">
+            <p>Cheesecake: <br> R$: 14,90</p>
+            <img src="img/cheescake.jpg" alt="Cheesecake" class="menu-img">
+        </div>
+    </div>
+</dl>
+
+<dl>
+    <h3 id="bebidas" class="secao-titulo">Bebidas:</h3>
+    <div class="image-container">
+        <div class="image-item">
+            <p>Suco Natural: <br> R$: 8,90</p>
+            <img src="img/suco.jpeg" alt="Suco natural" class="menu-img">
+        </div>
+        <div class="image-item">
+            <p>Chá Gelado: <br> R$: 7,90</p>
+            <img src="img/cha.jpg" alt="Chá Gelado" class="menu-img">
+        </div>
+        <div class="image-item">
+            <p>Chocolate Quente: <br> R$: 10,90</p>
+            <img src="img/chocolate.webp" alt="Chocolate quente" class="menu-img">
+        </div>
+    </div>
+</dl>
+<br>
+
+<section id="eventos" style="padding:50px 20px; background:#111; color:white; text-align:center;">
+    <h2 style="margin-bottom:40px;">Eventos Especiais no Brûlé</h2>
+
+    <div style="display:flex; gap:20px; flex-wrap:wrap; justify-content:center;">
+
+        <!-- Evento 1 -->
+        <div style="position:relative; flex:1 1 300px; max-width:350px; height:300px; overflow:hidden; border-radius:12px; transition: transform 0.3s;">
+            <img src="img/gatocafe2.webp" alt="Café com Gatos" 
+                 style="width:100%; height:100%; object-fit:cover; display:block; transition: transform 0.3s;">
+            <div style="position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.35); color:white; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:15px; transition: background 0.3s;">
+                <h3 style="font-size:18px; margin:0 0 8px 0; color:#f4a261;">Meow & Brew 🐱</h3>
+                <p style="font-size:14px; margin:0 0 5px 0;">Sábado de Fofura e aroma de café!</p>
+                <p style="font-size:13px; margin:0 0 10px 0;"><strong>14h - 18h</strong></p>
+                <a href="reserva.php" style="padding:8px 16px; background:#f4a261; color:#111; text-decoration:none; border-radius:5px; font-weight:bold; font-size:14px;">Reserve Agora</a>
+            </div>
+        </div>
+
+        <!-- Evento 2 -->
+        <div style="position:relative; flex:1 1 300px; max-width:350px; height:300px; overflow:hidden; border-radius:12px; transition: transform 0.3s;">
+            <img src="img/jazzcafe.webp" alt="Noite de Jazz" 
+                 style="width:100%; height:100%; object-fit:cover; display:block; transition: transform 0.3s;">
+            <div style="position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.35); color:white; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:15px; transition: background 0.3s;">
+                <h3 style="font-size:18px; margin:0 0 8px 0; color:#f4a261;">Noite de Jazz 🎷</h3>
+                <p style="font-size:14px; margin:0 0 5px 0;">Notas de jazz e aromas de café especial!</p>
+                <p style="font-size:13px; margin:0 0 10px 0;"><strong>19h - 23h</strong></p>
+                <a href="reserva.php" style="padding:8px 16px; background:#f4a261; color:#111; text-decoration:none; border-radius:5px; font-weight:bold; font-size:14px;">Reserve Agora</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+         <!-- Efeitos -->
+<script>
+    document.querySelectorAll('#eventos .evento-card, #eventos div[style*="flex:1 1 300px"]').forEach(card => {
+        card.addEventListener('mouseenter', () => {
+            card.querySelector('img').style.transform = 'scale(1.05)';
+            card.querySelector('div').style.background = 'rgba(0,0,0,0.5)';
+        });
+        card.addEventListener('mouseleave', () => {
+            card.querySelector('img').style.transform = 'scale(1)';
+            card.querySelector('div').style.background = 'rgba(0,0,0,0.35)';
+        });
+    });
+</script>
+
+
+
+
+<footer class="cardapio-footer">
+  <div class="footer-container">
+    <div class="footer-logo">
+      <img src="Img/logo.png" alt="Logo Brûlé" width="120">
+    </div>
+    <div class="footer-contato">
+      <h4>Contato</h4>
+      <p> <a href="tel:+5511995065025">(11) 9950-65025</a></p>
+      <p> <a href="mailto:brule@cafe.com">brule@cafe.com</a></p>
+      <p> <a href="https://www.instagram.com/" target="_blank">Instagram</a></p>
+    </div>
+    <div class="footer-links">
+      <h4>Links</h4>
+      <p><a href="reserva.php"> Faça sua Reserva</a></p>
+      <p><a href="Galeria.html"> Galeria</a></p>
+      <p><a href="Mais sobre nós.html"> História</a></p>
+      <p><a href="contato.html"> Fale Conosco</a></p>
+    </div>
+  </div>
+  <div class="footer-voltar">
+    <a href="#inicio">⬆ Voltar ao Início</a>
+  </div>
+</footer>
+<a href="https://wa.me/5511995065025" target="_blank" class="whatsapp-btn">💬</a>
+
+<script>
+document.querySelectorAll('nav a, .cardapio-footer a').forEach(link => {
+    link.addEventListener('click', function(e) {
+        if (this.hash !== "") {
+            e.preventDefault();
+            const hash = this.hash;
+            document.querySelector(hash).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+    });
+});
+
+        // Fade-in 
+const containers = document.querySelectorAll('.image-container');
+window.addEventListener('scroll', () => {
+    containers.forEach(c => {
+        const top = c.getBoundingClientRect().top;
+        if (top < window.innerHeight - 50) c.classList.add('show');
+    });
+});
+window.addEventListener('load', () => {
+    containers.forEach(c => {
+        const top = c.getBoundingClientRect().top;
+        if (top < window.innerHeight) c.classList.add('show');
+    });
+});
+
+        // Lightbox
+const lightbox = document.querySelector('.lightbox');
+const lightboxImg = lightbox.querySelector('img');
+const images = document.querySelectorAll('.image-item img');
+const closeBtn = lightbox.querySelector('.close');
+const prevBtn = lightbox.querySelector('.prev');
+const nextBtn = lightbox.querySelector('.next');
+let currentIndex = 0;
+
+function showLightbox(index){
+    currentIndex = index;
+    lightbox.style.display = 'flex';
+    lightboxImg.src = images[currentIndex].src;
+}
+
+images.forEach((img, i) => {
+    img.addEventListener('click', () => showLightbox(i));
+});
+
+lightbox.addEventListener('click', e => {
+    if(e.target === lightbox) lightbox.style.display = 'none';
+});
+
+if(closeBtn) closeBtn.addEventListener('click', () => lightbox.style.display = 'none');
+if(prevBtn) prevBtn.addEventListener('click', () => {
+    currentIndex = (currentIndex - 1 + images.length) % images.length;
+    lightboxImg.src = images[currentIndex].src;
+});
+if(nextBtn) nextBtn.addEventListener('click', () => {
+    currentIndex = (currentIndex + 1) % images.length;
+    lightboxImg.src = images[currentIndex].src;
+});
+</script>
+
+</body>
+</html>

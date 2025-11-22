@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galeria - Sabores do Café</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="header-principal">
+  <h5 id="inicio" style="text-align: center;">Brûlé</h5>
+  <h1 id="CARDÁPIO">GALERIA</h1>
+  <hr><br>
+</header>
+
+<nav class="cardapio-nav">
+  <a href="index.html">Cardápio</a> |
+  <a href="Mais sobre nós.html">História</a> |
+  <a href="reserva.php">Faça já sua reserva</a>
+</nav>
+
+<section class="image-container">
+
+  <div class="image-item">
+    <img src="img/blend.webp" alt="Café especial da casa">
+    <h3>Estrela da Casa:</h3>
+    <p>Blend exclusivo com notas de chocolate meio amargo e caramelo</p>
+    <p>Um café especial preparado com grãos selecionados artesanalmente,
+      resultando em um aroma envolvente e sabor marcante.</p>
+    <p>Perfeito para quem busca uma experiência intensa e sofisticada.</p>
+  </div>
+
+  <div class="image-item">
+    <img src="img/area.jpg" alt="Ambiente aconchegante">
+    <h3>Nosso espaço:</h3>
+    <p>Um ambiente acolhedor, rústico e com aroma de café fresco.</p>
+    <p>Criado para que você relaxe e aproveite bons momentos,
+      com decoração vintage e iluminação suave.</p>
+    <p>Ideal para encontros, estudos e pausas do dia a dia.</p>
+  </div>
+
+  <div class="image-item">
+    <img src="img/equipe.jpg" alt="Equipe de baristas">
+    <h3>Equipe de Baristas:</h3>
+    <p>Profissionais apaixonados pelo universo do café.</p>
+    <p>Preparando cada bebida com técnica, dedicação e atenção aos detalhes para garantir sempre o melhor sabor.</p>
+    <p>Do grão à xícara, uma experiência única.</p>
+  </div>
+
+</section>
+
+<h2 class="bebidas-header">Momentos & Sabores em Imagens</h2>
+
+<div class="galeria-bebidas">
+  <img src="img/cafes.webp" alt="Variedades de cafés">
+  <img src="img/doces.jpg" alt="Doces artesanais">
+  <img src="img/sobremesacafe.jpg" alt="Sobremesas do café">
+  <img src="img/clientes.jpg" alt="Clientes">
+  <img src="img/cafegelado.jpg" alt="Bebidas geladas">
+  <img src="img/clientes2.jpg" alt="Clientes 2">
+  <img src="img/equipe.avif" alt="Equipe">
+  <img src="img/producao.jpeg" alt="Produção">
+  <img src="img/area.jpg" alt="Área interna da cafeteria">
+</div>
+
+<img src="img/logo.png" alt="Logo" class="menu-img logo" width="150" height="150">
+
+<footer class="cardapio-footer">
+  <div class="footer-container">
+    <div class="footer-logo">
+      <img src="img/logo.png" alt="Logo Brûlé" width="120">
+    </div>
+    <div class="footer-contato">
+      <h4>Contato</h4>
+      <p><a href="tel:+5511995065025">(11) 9950-65025</a></p>
+      <p><a href="mailto:brule@cafe.com">brule@cafe.com</a></p>
+      <p><a href="https://www.instagram.com/" target="_blank">Instagram</a></p>
+    </div>
+    <div class="footer-links">
+      <h4>Links</h4>
+      <p><a href="reserva.php">Faça sua Reserva</a></p>
+      <p><a href="Galeria.html">Galeria</a></p>
+      <p><a href="Mais sobre nós.html">História</a></p>
+      <p><a href="contato.html">Fale Conosco</a></p>
+    </div>
+  </div>
+  <div class="footer-voltar">
+    <a href="#inicio">⬆ Voltar ao Início</a>
+  </div>
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <img src="" alt="Imagem Ampliada">
+</div>
+
+<script>
+  // Fade-in 
+  window.addEventListener('scroll', () => {
+    document.querySelectorAll('.image-container, .galeria-bebidas').forEach(el => {
+      const top = el.getBoundingClientRect().top;
+      if (top < window.innerHeight - 100) el.classList.add('show');
+    });
+  });
+
+  // Lightbox
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = lightbox.querySelector('img');
+  document.querySelectorAll('.image-item img, .galeria-bebidas img').forEach(img => {
+    img.addEventListener('click', () => {
+      lightbox.style.display = 'flex';
+      lightboxImg.src = img.src;
+    });
+  });
+  lightbox.addEventListener('click', () => lightbox.style.display = 'none');
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    // Fade-in 
+    const faders = document.querySelectorAll('.image-container, .galeria-bebidas');
+    const appearOptions = { threshold: 0.2 };
+    const appearOnScroll = new IntersectionObserver(function(entries, observer){
+        entries.forEach(entry => {
+            if(entry.isIntersecting){
+                entry.target.classList.add('show');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, appearOptions);
+    faders.forEach(fader => { appearOnScroll.observe(fader); });
+
+    // Lightbox
+    const lightbox = document.querySelector('.lightbox');
+    const lightboxImg = lightbox.querySelector('img');
+    const images = document.querySelectorAll('.galeria-bebidas img');
+    const closeBtn = lightbox.querySelector('.close');
+    const prevBtn = lightbox.querySelector('.prev');
+    const nextBtn = lightbox.querySelector('.next');
+    let currentIndex = 0;
+
+    function showLightbox(index){
+        currentIndex = index;
+        lightbox.style.display = 'flex';
+        lightboxImg.src = images[currentIndex].src;
+    }
+
+    images.forEach((img, i) => {
+        img.addEventListener('click', () => showLightbox(i));
+    });
+
+    closeBtn.addEventListener('click', () => lightbox.style.display = 'none');
+
+    prevBtn.addEventListener('click', () => {
+        currentIndex = (currentIndex - 1 + images.length) % images.length;
+        lightboxImg.src = images[currentIndex].src;
+    });
+
+    nextBtn.addEventListener('click', () => {
+        currentIndex = (currentIndex + 1) % images.length;
+        lightboxImg.src = images[currentIndex].src;
+    });
+
+    lightbox.addEventListener('click', e => {
+        if(e.target === lightbox) lightbox.style.display = 'none';
+    });
+});
+</script>
+
+<!-- Lightbox -->
+<div class="lightbox">
+  <span class="close">&times;</span>
+  <span class="prev">&#10094;</span>
+  <img src="" alt="Imagem Ampliada">
+  <span class="next">&#10095;</span>
+</div>
+
+</body>
+</html>
